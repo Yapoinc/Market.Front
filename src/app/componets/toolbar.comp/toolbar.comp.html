@@ -1,0 +1,24 @@
+<p-toolbar>
+  <ng-template #start>
+    <span style="font-size: 1.25rem; font-weight: 700;">YapoInc</span>
+  </ng-template>
+
+  <ng-template #center>
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <p-button label="Home" icon="pi pi-home" [text]="true" routerLink="/" />
+      <p-button label="Brands" icon="pi pi-tags" [text]="true" (click)="navigateToBrands()" />
+      <p-button label="Products" icon="pi pi-box" [text]="true" routerLink="/products" />
+    </div>
+  </ng-template>
+
+  <ng-template #end>
+    @if (auth.account(); as account) {
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>{{ account.name ?? account.username }}</span>
+        <p-button label="Log off" icon="pi pi-sign-out" severity="secondary" (click)="logout()" />
+      </div>
+    } @else {
+      <p-button label="Log in" icon="pi pi-sign-in" severity="info" (click)="login()" />
+    }
+  </ng-template>
+</p-toolbar>

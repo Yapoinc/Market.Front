@@ -1,0 +1,20 @@
+<h1>Store Brands</h1>
+<p-button label="Get Fake" (click)="getTestList()" [style]="{ 'margin-right': '10px' }" />
+ <p-button label="Get with token" (click)="getList()" />
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (item of storeBrands(); track $index) {
+        <tr>
+            <td>{{item.id}}</td>
+            <td>{{item.name}}</td>
+            <td></td>
+        </tr>
+        }
+    </tbody>
